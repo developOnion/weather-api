@@ -2,8 +2,8 @@ package com.reaksmey.weather;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -17,16 +17,12 @@ public class WeatherController {
 	}
 
 	@GetMapping
-	public ResponseEntity<WeatherResponse> getWeather(
-		@RequestParam double latitude,
-		@RequestParam double longitude,
-		@RequestParam String timezone
-	) {
+	public ResponseEntity<WeatherResponse> getWeather(@ModelAttribute WeatherRequest request) {
 		WeatherResponse weatherResponse = weatherService.getWeather(
-			latitude,
-			longitude,
-			"temperature_2m",
-			timezone
+			request.getLatitude(),
+			request.getLongitude(),
+			request.getCurrent(),
+			request.getTimezone()
 		);
 		return ResponseEntity.ok(weatherResponse);
 	}
