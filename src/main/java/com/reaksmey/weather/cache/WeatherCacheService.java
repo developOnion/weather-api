@@ -75,30 +75,4 @@ public class WeatherCacheService {
             log.warn("Error writing to cache: {}", e.getMessage());
         }
     }
-
-//    public void invalidateCache(
-//		double latitude,
-//		double longitude,
-//		String current,
-//		String timezone
-//	) {
-//
-//        String cacheKey = GeohashUtil.generateCacheKey(latitude, longitude, current, timezone);
-//        log.debug("Invalidating cache for key: {}", cacheKey);
-//
-//        try {
-//            redisTemplate.delete(cacheKey);
-//        } catch (Exception e) {
-//            log.warn("Error invalidating cache: {}", e.getMessage());
-//        }
-//    }
-//
-//    public String getCacheInfo(double latitude, double longitude, String current, String timezone) {
-//        String geohash = GeohashUtil.encode(latitude, longitude);
-//        String cacheKey = GeohashUtil.generateCacheKey(latitude, longitude, current, timezone);
-//
-//        Long ttl = redisTemplate.getExpire(cacheKey);
-//
-//        return String.format("Geohash: %s, Cache Key: %s, TTL: %d seconds", geohash, cacheKey, ttl != null ? ttl : -2);
-//    }
 }

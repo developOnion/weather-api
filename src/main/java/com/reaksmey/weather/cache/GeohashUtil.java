@@ -6,17 +6,14 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class GeohashUtil {
 
-	// 5kmx5km grid cells
-    public static final int DEFAULT_PRECISION = 5;
+	// 150kmx150km grid cells
+    public static final int DEFAULT_PRECISION = 3;
 
     public static final String CACHE_KEY_PREFIX = "weather:geohash:";
 
 	// computes a geohash string for the given coordinates
     public static String encode(double latitude, double longitude) {
         return GeoHash.geoHashStringWithCharacterPrecision(latitude, longitude, DEFAULT_PRECISION);
-    }
-    public static String encode(double latitude, double longitude, int precision) {
-        return GeoHash.geoHashStringWithCharacterPrecision(latitude, longitude, precision);
     }
 
     // generates a redis cache key for weather data based on coordinates
