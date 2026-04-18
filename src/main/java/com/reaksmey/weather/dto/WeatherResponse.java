@@ -1,4 +1,4 @@
-package com.reaksmey.weather;
+package com.reaksmey.weather.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.util.Map;

@@ -1,5 +1,8 @@
-package com.reaksmey.weather;
+package com.reaksmey.weather.controller;
 
+import com.reaksmey.weather.dto.WeatherRequest;
+import com.reaksmey.weather.dto.WeatherResponse;
+import com.reaksmey.weather.service.WeatherService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -19,10 +22,10 @@ public class WeatherController {
 	@GetMapping
 	public ResponseEntity<WeatherResponse> getWeather(@ModelAttribute WeatherRequest request) {
 		WeatherResponse weatherResponse = weatherService.getWeather(
-			request.getLatitude(),
-			request.getLongitude(),
-			request.getCurrent(),
-			request.getTimezone()
+			request.latitude(),
+			request.longitude(),
+			request.current(),
+			request.timezone()
 		);
 		return ResponseEntity.ok(weatherResponse);
 	}

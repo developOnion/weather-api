@@ -1,6 +1,6 @@
 package com.reaksmey.weather.cache;
 
-import com.reaksmey.weather.WeatherResponse;
+import com.reaksmey.weather.dto.WeatherResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

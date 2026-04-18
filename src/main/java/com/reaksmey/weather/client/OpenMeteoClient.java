@@ -1,12 +1,11 @@
-package com.reaksmey.weather;
+package com.reaksmey.weather.client;
 
+import com.reaksmey.weather.dto.WeatherResponse;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.service.annotation.GetExchange;
 import org.springframework.web.service.annotation.HttpExchange;
 
-/**
- * HTTP client interface for Open-Meteo API.
- */
+// HTTP client interface for Open-Meteo API
 @HttpExchange(url = "https://api.open-meteo.com/v1/forecast", accept = "application/json")
 public interface OpenMeteoClient {
 

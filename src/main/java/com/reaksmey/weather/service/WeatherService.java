@@ -1,6 +1,8 @@
-package com.reaksmey.weather;
+package com.reaksmey.weather.service;
 
 import com.reaksmey.weather.cache.WeatherCacheService;
+import com.reaksmey.weather.client.OpenMeteoClient;
+import com.reaksmey.weather.dto.WeatherResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
