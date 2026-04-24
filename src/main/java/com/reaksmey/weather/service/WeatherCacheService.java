@@ -1,6 +1,7 @@
-package com.reaksmey.weather.cache;
+package com.reaksmey.weather.service;
 
 import com.reaksmey.weather.dto.WeatherResponse;
+import com.reaksmey.weather.utils.GeohashUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

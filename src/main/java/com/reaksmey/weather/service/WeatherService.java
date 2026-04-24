@@ -1,6 +1,5 @@
 package com.reaksmey.weather.service;
 
-import com.reaksmey.weather.cache.WeatherCacheService;
 import com.reaksmey.weather.client.OpenMeteoClient;
 import com.reaksmey.weather.dto.WeatherResponse;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +23,6 @@ public class WeatherService {
 		String timezone
 	) {
 
-		// check cache
         Optional<WeatherResponse> cached = cacheService.getCachedWeather(latitude, longitude, current, timezone);
 
         if (cached.isPresent()) {
@@ -32,11 +30,9 @@ public class WeatherService {
             return cached.get();
         }
 
-        // fetch
-        log.info("Cache miss for coordinates ({}, {}) - fetching", latitude, longitude);
+        log.info("Cache miss for coordinates ({}, {}) - fetching data", latitude, longitude);
         WeatherResponse response = openMeteoClient.getWeather(latitude, longitude, current, timezone);
 
-        // store in cache
         cacheService.cacheWeather(latitude, longitude, current, timezone, response);
 
         return response;

@@ -1,4 +1,4 @@
-package com.reaksmey.weather.cache;
+package com.reaksmey.weather.utils;
 
 import ch.hsr.geohash.GeoHash;
 import lombok.experimental.UtilityClass;
@@ -20,7 +20,6 @@ public class GeohashUtil {
     public static String generateCacheKey(double latitude, double longitude) {
         return CACHE_KEY_PREFIX + encode(latitude, longitude);
     }
-
     public static String generateCacheKey(
 		double latitude,
 		double longitude,
