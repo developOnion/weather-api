@@ -225,12 +225,34 @@ Response:
 
 The API implements Redis caching to improve performance and reduce calls to the external Open-Meteo API.
 
-### Cache Strategy
+### Weather Cache
 
-- **Key Format:** `{geohash}:{current}:{timezone}`
-- **Geohash Precision:** 5 characters (~5km radius)
-- **Default TTL:** 15 minutes
-- **Cacheable Endpoints:** `/weather` only
+Caches weather data responses based on geographic proximity.
+
+| Property | Value |
+|----------|-------|
+| **Key Format** | `{geohash}:{current}:{timezone}` |
+| **Geohash Precision** | 5 characters (~5km radius) |
+| **Cacheable Endpoint** | `GET /weather` |
+
+### Geocoding Cache
+
+Caches city search results by city name and result count.
+
+| Property | Value |
+|----------|-------|
+| **Key Format** | `geocoding:{city}:count:{count}` |
+| **Key Example** | `geocoding:london:count:5` |
+| **Cacheable Endpoint** | `GET /geocode/search` |
+
+### Configuration
+
+Both caches share the same TTL and can be disabled together via configuration.
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `weather.cache.ttl-minutes` | `30`    | Cache TTL for both weather and geocoding |
+| `weather.cache.enabled` | `true`  | Enable or disable caching entirely |
 
 
 
