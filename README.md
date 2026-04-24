@@ -103,8 +103,8 @@ Search for cities by name to get their coordinates and metadata.
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `name` | `string` | Yes | - | City name to search for |
-| `count` | `integer` | No | 10 | Maximum number of results (1-10) |
+| `name` | `string` | Yes | -       | City name to search for |
+| `count` | `integer` | No | 5       | Maximum number of results (1-10) |
 
 #### Example Request
 
